@@ -13,7 +13,7 @@ SCALE = 100
 FPS = 60
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Autonomous Warehouse Robot v0.1")
+pygame.display.set_caption("Autonomous Warehouse Robot v0.2")
 
 clock = pygame.time.Clock()
 font = pygame.font.SysFont("consolas", 20)
@@ -76,12 +76,26 @@ while running:
         omega -= MAX_ANGULAR_SPEED
 
     # Update the robot state
-    robot.update(v, omega, dt)
+    robot.update(
+        v,
+        omega,
+        dt,
+        WIDTH / SCALE,
+        HEIGHT / SCALE
+    )
 
     # Draw the environment
     screen.fill((25, 30, 40))
 
     draw_grid()
+
+    # Draw warehouse boundaries
+    pygame.draw.rect(
+        screen,
+        (180, 190, 210),
+        (0, 0, WIDTH, HEIGHT),
+        4
+    )
 
     # Draw the robot
     robot.draw(screen, SCALE)
@@ -93,6 +107,7 @@ while running:
         f"Heading: {math.degrees(robot.theta):.1f} deg",
         f"Linear velocity: {robot.v:.2f} m/s",
         f"Angular velocity: {robot.omega:.2f} rad/s",
+        f"Distance travelled: {robot.total_distance:.2f} m",
         "WASD: Move | R: Reset"
     ]
 
